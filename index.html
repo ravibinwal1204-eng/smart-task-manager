@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Task Manager Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="top-bar">
+        <h1>🚀 Smart Task Manager Pro</h1>
+        <button id="themeToggle">🌙 Dark Mode</button>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard">
+        <div class="card">
+            <h3>Total</h3>
+            <p id="totalTasks">0</p>
+        </div>
+        <div class="card">
+            <h3>Completed</h3>
+            <p id="completedTasks">0</p>
+        </div>
+        <div class="card">
+            <h3>Pending</h3>
+            <p id="pendingTasks">0</p>
+        </div>
+        <div class="card">
+            <h3>Overdue</h3>
+            <p id="overdueTasks">0</p>
+        </div>
+    </div>
+
+    <!-- Chart -->
+    <canvas id="taskChart"></canvas>
+
+    <div class="task-input">
+        <input type="text" id="taskTitle" placeholder="Enter task...">
+        <select id="taskPriority">
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+        </select>
+        <input type="datetime-local" id="taskDate">
+        <button onclick="addTask()">Add Task</button>
+    </div>
+
+    <div class="filters">
+        <button onclick="filterTasks('all')">All</button>
+        <button onclick="filterTasks('today')">Today</button>
+        <button onclick="filterTasks('pending')">Pending</button>
+        <button onclick="filterTasks('completed')">Completed</button>
+    </div>
+
+    <ul id="taskList"></ul>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
